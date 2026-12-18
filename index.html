@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yeopjeon Hub</title>
+<meta name="description" content="Yeopjeon Hub: Reconnecting Jeongneung Market with NFC Coins, Live Data, and AI. An interactive 3D project site by Team Galaxy Store, Korea University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#17284a;--brass:#b8862e;--gold:#e5c98a;--bg:light-dark(#f4efe4,#0e1627);--card:light-dark(#fffdf8,#172239);--ink:light-dark(#1b2130,#ece6da);--mut:light-dark(#5a6070,#a8afbd);--line:light-dark(#ddd3bf,#2b3856);--soft:light-dark(#ebe3d2,#141f35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Gowun Batang','Noto Serif KR',serif;font-weight:700;line-height:1.12;margin:0}
+h2{font-size:clamp(30px,4.2vw,46px)}h3{font-size:22px}
+p{margin:0 0 .8em;max-width:68ch}a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin-inline:auto}
+.lead{font-size:18px;color:var(--mut);margin-top:14px}.src{font-size:13px;color:var(--mut)}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+nav{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:0 max(5vw,16px);height:56px;border-bottom:1px solid #ffffff1f}
+nav b{font-family:'Gowun Batang',serif;font-size:19px;display:flex;align-items:center;gap:9px;white-space:nowrap}
+nav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav .links a{flex:none;text-decoration:none;color:#dfe5ef;font-size:15px;padding:12px 10px;border-radius:8px}
+nav .links a:hover{background:#ffffff14;color:#fff}
+.coin-ic{width:26px;height:26px;flex:none}
+@media(max-width:640px){nav b span{display:none}}
+.lang{display:flex;flex:none;background:#ffffff14;border-radius:10px;padding:3px;gap:2px}
+.lang button{min-height:38px;border:0;border-radius:8px;background:transparent;color:#dfe5ef;padding:0 10px;font-size:14px}
+.lang button[aria-pressed=true]{background:#b8862e;color:#fff}
+@media(max-width:640px){nav{gap:10px}.lang button{padding:0 8px}}
+</style>
+<nav aria-label="Sections">
+  <b><svg class="coin-ic" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="48" fill="#b8862e"/><circle r="36" fill="#2a2418"/><rect x="-16" y="-16" width="32" height="32" fill="#b8862e"/><rect x="-11" y="-11" width="22" height="22" fill="#17284a"/></svg><span data-k="brand">Yeopjeon Hub</span></b>
+  <div class="links">
+    <a href="#explore" data-k="n1">3D tour</a><a href="#why" data-k="n2">Why</a><a href="#solution" data-k="n3">Solution</a><a href="#spaces" data-k="n4">Spaces</a><a href="#coin" data-k="n5">Coin card</a><a href="#how" data-k="n6">How it works</a><a href="#impact" data-k="n7">Impact</a><a href="#team" data-k="n8">Team</a>
+  </div>
+  <div class="lang" role="group" aria-label="Language / 언어"><button id="l-en" lang="en" aria-pressed="true">EN</button><button id="l-ko" lang="ko" aria-pressed="false">한국어</button></div>
+</nav>
+<style>
+.hero{background:var(--navy);color:#f3efe6;padding:clamp(28px,4vw,52px) max(5vw,16px) 0}
+.hero .top{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero .conf{font-size:14px;color:#c9d2e2;margin-bottom:14px}
+.hero h1{font-size:clamp(40px,6vw,60px);color:#fff}
+.hero .en{font-size:clamp(16px,1.8vw,19px);color:var(--gold);margin-top:10px;max-width:40ch;line-height:1.4}
+.hero p{color:#d9dfea;margin:0 0 16px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px}
+.facts div{display:flex;flex-direction:column}.facts strong{font-size:26px;color:#fff;line-height:1.1}.facts span{font-size:13.5px;color:#b9c3d6}
+.team-line{font-size:14px;color:#b9c3d6;margin-top:16px}
+@media(max-width:820px){.hero .top{grid-template-columns:1fr}}
+</style>
+<header class="hero" id="project">
+  <div class="top">
+    <div>
+      <div class="conf" data-k="conf">The Future of Communication · Jeongneung Smart Innovation Conference · January 2027</div>
+      <h1 data-k="h1">Yeopjeon Hub</h1>
+      <div class="en" data-k="sub">Reconnecting Jeongneung Market with NFC Coins, Live Data, and AI</div>
+    </div>
+    <div>
+      <p data-k="hp">We turn a vacant cafe beside Jeongneung Market into a market hub. Merchants' shop details become live data, shoppers pay with an NFC card shaped like an old coin, and foreign visitors talk with merchants through AI earphones.</p>
+      <div class="facts">
+        <div><strong>+15%</strong><span data-k="f1">coin top-up bonus</span></div>
+        <div><strong data-k="f2v">about 115</strong><span data-k="f2">shops in one place</span></div>
+        <div><strong>143 m²</strong><span data-k="f3">3 spaces · 12 features</span></div>
+      </div>
+      <div class="team-line" data-k="tl">Team Galaxy Store · Korea University — Kim Siwan, Kim Sungmo, Seo Musung, Yoon Dohyeon</div>
+    </div>
+  </div>
+</header>
+<style>
+#explore{background:var(--navy);padding:clamp(18px,3vw,32px) max(2vw,0px) clamp(18px,3vw,36px)}
+.viewer{position:relative;max-width:1480px;margin:auto;height:clamp(440px,74vh,860px);border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#b9d4e6 0%,#dde9ee 58%,#e8ece8 100%);transition:background .8s}
+.viewer.dusk{background:linear-gradient(180deg,#16223f 0%,#3b3c63 38%,#a5687a 70%,#e99a62 100%)}
+.viewer canvas{display:block;width:100%;height:100%;touch-action:none}
+.v-load{position:absolute;inset:0;display:grid;place-items:center;color:#17284a;font-size:15px;text-align:center;pointer-events:none}
+.v-load .bar{width:min(280px,70vw);height:6px;border-radius:3px;background:#17284a26;margin:10px auto 0;overflow:hidden}.v-load .bar i{display:block;height:100%;width:0;background:#b8862e}
+.v-ctrl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+.v-ctrl .grp{display:flex;flex-wrap:wrap;gap:6px;background:#0e1830d9;padding:5px;border-radius:12px;pointer-events:auto}
+.v-ctrl button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#e8edf5;padding:0 13px;font-size:15px}
+.v-ctrl button[aria-pressed=true]{background:#b8862e;color:#fff}
+.v-dk{position:absolute;right:12px;bottom:12px;display:flex;background:#0e1830d9;padding:5px;border-radius:12px}.v-dk button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#e8edf5;padding:0 13px;font-size:15px}.v-dk button[aria-pressed=true]{background:#b8862e;color:#fff}
+.v-hint{position:absolute;left:12px;top:12px;background:#0e1830b3;color:#e8edf5;font-size:13.5px;padding:7px 11px;border-radius:9px;max-width:calc(100% - 24px);pointer-events:none}
+.mk{position:absolute;left:0;top:0;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;border:2px solid #fff;background:#17284a;color:#fff;font-weight:700;font-size:14px;display:none;place-items:center;box-shadow:0 2px 8px #0006;padding:0;will-change:transform}
+.mk.on{display:grid}.mk.sel{background:#b8862e;transform-origin:center}
+.zl{position:absolute;left:0;top:0;display:none;transform:translate(-50%,-50%);background:#fffdf8e6;color:#17284a;border:0;border-radius:8px;padding:4px 10px;font-size:13.5px;font-weight:700;white-space:nowrap;box-shadow:0 1px 6px #0003}
+.zl.on{display:block}
+.panel{position:absolute;top:12px;right:12px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 84px);overflow:auto;background:#fffdf8;color:#1b2130;border-radius:14px;padding:18px 18px 14px;box-shadow:0 8px 30px #0005;display:none}
+.panel.on{display:block}
+.panel .no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#b8862e;color:#fff;font-weight:700;margin-right:8px;flex:none}
+.panel h3{display:flex;align-items:center;font-size:21px}
+.panel .en2{color:#5a6070;font-size:14px;margin:4px 0 10px}
+.panel p{font-size:15.5px;margin-bottom:10px}
+.chip{display:inline-block;background:#efe5cf;color:#6b4b12;font-size:13px;border-radius:999px;padding:3px 10px;margin:0 6px 6px 0}
+.panel .row{display:flex;gap:8px;margin-top:6px}
+.panel .row button{flex:1;min-height:44px;border-radius:10px;border:1px solid #d9cfba;background:#fff;color:#17284a}
+.panel .x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:transparent;font-size:24px;color:#5a6070}
+@media(max-width:640px){
+  .viewer{border-radius:0;height:min(78svh,700px)}
+  .v-hint{display:none}
+  .panel{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:52%}
+  .v-ctrl{left:6px;right:6px;bottom:6px}.v-ctrl button{padding:0 9px;font-size:14px}.v-dk{top:8px;right:8px;bottom:auto}.v-dk button{font-size:14px}
+}
+@media(max-width:640px){.v-ctrl .grp{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.v-ctrl button{flex:none}}
+</style>
+<section id="explore" aria-label="3D model">
+  <div class="viewer" id="viewer">
+    <canvas id="cv" aria-label="3D model of Yeopjeon Hub. Drag to look around."></canvas>
+    <div class="v-load" id="vload"><div><div id="vmsg">Loading the 3D model…</div><div class="bar"><i id="vbar"></i></div></div></div>
+    <div class="v-hint" id="vhint" data-k="hint">Drag to rotate · scroll or pinch to zoom · tap a number for details</div>
+    <div id="marks"></div>
+    <div class="panel" id="panel" role="dialog" aria-live="polite"></div>
+    <div class="v-ctrl">
+      <div class="grp" role="group" aria-label="View">
+        <button id="v-street" aria-pressed="false" data-k="vs">Street</button><button id="v-overview" aria-pressed="true" data-k="vo">Overview</button><button id="v-interior" aria-pressed="false" data-k="vi">Inside</button><button id="v-plan" aria-pressed="false" data-k="vp">Above</button><button id="v-follow" aria-pressed="false" data-k="vf">Follow</button>
+      </div>
+    </div>
+    <div class="v-dk grp"><button id="v-dusk" aria-pressed="false">Dusk</button></div>
+  </div>
+</section>
+<style>
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:30px}
+.big{font-family:'Gowun Batang',serif;font-size:clamp(38px,5vw,56px);line-height:1;color:var(--brass);font-weight:700}
+.chart{display:flex;align-items:flex-end;gap:10px;height:190px;margin-top:16px;border-bottom:1px solid var(--line)}
+.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13.5px;color:var(--mut)}
+.chart i{display:block;width:100%;max-width:64px;background:var(--navy);border-radius:6px 6px 0 0;margin-top:4px}
+:root[data-theme=dark] .chart i{background:#8fa3c9}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chart i{background:#8fa3c9}}
+.chart div:last-child i{background:var(--brass)}
+.yrs{display:flex;gap:10px}.yrs span{flex:1;text-align:center;font-size:13.5px;color:var(--mut)}
+.hb{margin-top:14px}.hb .r{display:grid;grid-template-columns:52px minmax(0,1fr) 62px;align-items:center;gap:10px;margin:8px 0;font-size:14.5px}
+.hb .t{height:22px;background:var(--soft);border-radius:5px;overflow:hidden}.hb .t i{display:block;height:100%;background:var(--navy)}.hb .r:last-child .t i{background:var(--brass)}
+:root[data-theme=dark] .hb .t i{background:#8fa3c9}
+.gaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.gap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.gap svg{width:40px;height:40px}.gap h3{margin:10px 0 8px;font-size:20px}.gap p{font-size:15.5px;margin:0}
+@media(max-width:820px){.why,.gaps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="why"><div class="wrap">
+  <h2 data-k="w_h">Before the market, the connections broke</h2>
+  <p class="lead" data-k="w_l">Traditional markets are shrinking: 1,610 in 2006, 1,393 in 2023 (Jang, 2022; Kwon, 2025). Fewer shoppers come, and merchants are growing older.</p>
+  <div class="why">
+    <div>
+      <div class="big">−26%</div>
+      <div data-k="w_c1">Daily customers per market, 2019 → 2023</div>
+      <div class="chart" id="ch"></div><div class="yrs" id="chy"></div>
+      <div class="src" data-k="w_s1">Average daily customers per market (Kwon, 2025)</div>
+    </div>
+    <div>
+      <div class="big">57.6%</div>
+      <div data-k="w_c2">Market merchants aged 60 or older (2022)</div>
+      <div class="hb"><div class="r"><span>2013</span><div class="t"><i style="width:33.3%"></i></div><b>33.3%</b></div><div class="r"><span>2022</span><div class="t"><i style="width:57.6%"></i></div><b>57.6%</b></div></div>
+      <div class="src" data-k="w_s2">Share of market merchants aged 60+ (Kim, 2024)</div>
+    </div>
+  </div>
+  <div class="gaps">
+    <div class="gap"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#17284a"/><circle cx="20" cy="15" r="6" fill="#fff"/><path d="M9 31c2-7 7-9 11-9s9 2 11 9z" fill="#fff"/></svg><h3 data-k="g1h">Merchants and data</h3><p data-k="g1p">57.6% of market merchants are 60 or older, so posting shop details through an app is hard for them (Kim, 2024).</p></div>
+    <div class="gap"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#17284a"/><circle cx="20" cy="20" r="11" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 13v8l5 3" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg><h3 data-k="g2h">Market and shoppers</h3><p data-k="g2p">Hours of about 115 shops vary and are not posted in one place (Korea Tourism Organization, 2026).</p></div>
+    <div class="gap"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#17284a"/><rect x="9" y="13" width="22" height="15" rx="3" fill="#fff"/><rect x="9" y="17" width="22" height="3" fill="#17284a"/><path d="M8 32L32 8" stroke="#b8862e" stroke-width="3"/></svg><h3 data-k="g3h">Merchants and foreign visitors</h3><p data-k="g3p">Many foreign visitors find it hard to pay at traditional markets (Cha, 2026).</p></div>
+  </div>
+</div></section>
+<style>
+#solution{background:var(--soft)}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.svc article{background:var(--card);border-radius:16px;padding:24px;border:1px solid var(--line);display:flex;flex-direction:column}
+.svc .n{width:40px;height:40px;border-radius:50%;background:var(--brass);color:#fff;font-weight:700;display:grid;place-items:center;font-size:18px}
+.svc h3{margin:14px 0 4px}.svc .e{color:var(--mut);font-size:14px;margin-bottom:10px}
+.svc p{font-size:15.5px}.svc .fix{margin-top:auto;font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:900px){.svc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="solution"><div class="wrap">
+  <h2 data-k="s_h">Three services, one server</h2>
+  <p class="lead" data-k="s_l">Shop details, payment records and translation all run through the Yeopjeon Hub server. Merchants don't need to learn an app, and visitors can shop without a shared language.</p>
+  <div class="svc">
+    <article><div class="n">1</div><h3 data-k="s1h">Live market data</h3><div class="e" data-k="s1e">실시간 시장 정보</div><p data-k="s1p">Merchants tell the counter staff their hours and products. Staff use AI to tidy the details and post them to the live board, touch map and web right away.</p><div class="fix" data-k="s1f">Fixes: merchants and data · market and shoppers</div></article>
+    <article><div class="n">2</div><h3 data-k="s2h">NFC yeopjeon</h3><div class="e" data-k="s2e">NFC 엽전</div><p data-k="s2p">₩10,000 buys a coin card holding ₩11,500, more than the 10% Onnuri voucher discount. Each tap on a shop reader deducts and records the payment.</p><div class="fix" data-k="s2f">Fixes: merchants and foreign visitors · market and shoppers</div></article>
+    <article><div class="n">3</div><h3 data-k="s3h">AI earphones</h3><div class="e" data-k="s3e">AI 통역 이어폰</div><p data-k="s3p">Visitors rent AI earphones that translate their conversations with merchants and give directions using live shop data. Counter staff also use AI translation to help foreign visitors.</p><div class="fix" data-k="s3f">Fixes: merchants and foreign visitors</div></article>
+  </div>
+</div></section>
+<style>
+.sp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);margin-top:30px;align-items:start}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.plan svg{width:100%;height:auto;display:block;color:var(--ink)}
+.plan text{font-family:'Noto Sans KR',sans-serif}
+.plan .pin{cursor:pointer}.plan .pin:hover circle,.plan .pin:focus circle{fill:var(--brass)}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column}
+.it h3{font-size:18px;display:flex;align-items:center;gap:9px}.it h3 span{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font:700 14px 'Noto Sans KR',sans-serif;display:grid;place-items:center}
+:root[data-theme=dark] .it h3 span{background:#33476f}
+.it .w{font-size:13px;color:var(--mut);margin:3px 0 6px}
+.it p{font-size:14.5px;margin:0 0 8px}
+.it button{margin-top:auto;align-self:flex-start;min-height:40px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 12px;font-size:14px}
+.it button:hover{border-color:var(--brass);color:var(--brass)}
+.spaces3{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 4px 4px;font-size:14.5px}
+.spaces3 b{font-size:20px;font-family:'Gowun Batang',serif}
+@media(max-width:980px){.sp{grid-template-columns:1fr}}
+@media(max-width:560px){.items{grid-template-columns:1fr}}
+</style>
+<section class="band" id="spaces"><div class="wrap">
+  <h2 data-k="p_h">Three spaces, twelve features</h2>
+  <p class="lead" data-k="p_l">We split the 9.5 × 14.5 m building and its front veranda into three spaces. Tap a number to jump to that feature in the 3D model above.</p>
+  <div class="sp">
+    <div class="plan">
+      <svg id="plan" viewBox="-0.6 -0.4 10.6 22.4" role="img" aria-label="Floor plan"></svg>
+      <div class="spaces3"><span><b>75 m²</b> <span data-k="a1">Main space</span></span><span><b>44 m²</b> <span data-k="a2">Museum</span></span><span><b>24 m²</b> <span data-k="a3">Veranda</span></span></div>
+    </div>
+    <div class="items" id="items"></div>
+  </div>
+</div></section>
+<style>
+#coin{background:var(--navy);color:#eee8dc}
+#coin .lead{color:#c3cbda}
+.cg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:28px;align-items:center}
+.cv{position:relative;height:clamp(340px,46vw,500px);border-radius:16px;background:radial-gradient(circle at 50% 42%,#2a3c64,#111b31 72%);overflow:hidden}
+.cv canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+.cv .lab{position:absolute;right:14px;font-size:14px;color:#e8edf5;text-align:right;transition:top .3s,opacity .3s;pointer-events:none}
+.cv .lab b{display:block;color:var(--gold);font-size:15px}
+.cctl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:10px;align-items:center;background:#0b1428cc;border-radius:12px;padding:6px 12px}
+.cctl label{font-size:14px;white-space:nowrap}.cctl input{flex:1;accent-color:#b8862e;height:40px}
+.cctl button{min-height:40px;border:0;border-radius:9px;background:#ffffff1a;color:#fff;padding:0 12px;font-size:14px;white-space:nowrap}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px}
+.price .big{color:var(--gold)}.price span:not(.big){font-size:20px;color:#fff}
+.cl{list-style:none;padding:0;margin:20px 0 0}.cl li{padding:12px 0;border-top:1px solid #ffffff22;font-size:15.5px}.cl b{color:#fff}
+.note{font-size:14px;color:#c3cbda;background:#ffffff10;border-radius:10px;padding:10px 12px;margin-top:14px}
+@media(max-width:900px){.cg{grid-template-columns:1fr}}
+@media(max-width:520px){.cv .lab{font-size:0}.cv .lab b{font-size:14px}}
+</style>
+<section class="band" id="coin"><div class="wrap">
+  <h2 data-k="c_h">An NFC payment card modeled on Sangpyeong Tongbo</h2>
+  <p class="lead" data-k="c_l">Like the Joseon coin Sangpyeong Tongbo, four characters, 정·릉·시·장 (Jeong-neung-si-jang, "Jeongneung Market"), surround a square hole. They read top, bottom, right, left.</p>
+  <div class="cg">
+    <div class="cv" id="coinv">
+      <canvas id="cc" aria-label="3D model of the coin card. Use the slider to separate its layers."></canvas>
+      <div class="lab" id="lab0" data-k="cl0"><b>Front shell</b>brass-finish polymer</div>
+      <div class="lab" id="lab1" data-k="cl1"><b>NFC inlay</b>coil + chip</div>
+      <div class="lab" id="lab2" data-k="cl2"><b>Back shell</b>the side you tap</div>
+      <div class="cctl"><label for="ex" data-k="cex">Separate layers</label><input type="range" id="ex" min="0" max="1" step="0.01" value="0.6"><button id="flip">Show back</button></div>
+    </div>
+    <div>
+      <div class="price"><span class="big">₩11,500</span><span data-k="cpr">for a ₩10,000 top-up · +15%</span></div>
+      <ul class="cl">
+        <li data-k="c1"><b>Signal path</b> — A shop reader reads the coin by 13.56 MHz NFC, then sends the record to the server over Wi-Fi or 5G.</li>
+        <li data-k="c2"><b>Three layers</b> — 50 mm across. An inlay with the antenna coil and chip sits between the front and back shells.</li>
+        <li data-k="c3"><b>Polymer, not metal</b> — Metal weakens NFC antennas, so the shell is brass-finish polymer (NXP Semiconductors, 2016).</li>
+        <li data-k="c4"><b>No app needed</b> — One tap pays and records, so older merchants can use it easily.</li>
+      </ul>
+      <div class="note" data-k="cnote">Limits: the 15% bonus could invite misuse, so a monthly top-up cap is needed (Yeo &amp; Kim, 2021).</div>
+    </div>
+  </div>
+</div></section>
+<style>
+.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px;max-width:900px;margin-inline:auto}
+.flow .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+.flow .box b{display:block;font-size:17px}
+.flow .tag{display:block;color:var(--mut);font-size:13.5px;margin-top:4px}
+.flow .srv{grid-column:1/-1;background:var(--navy);color:#fff;border:0;text-align:center;padding:20px;position:relative}
+.flow .srv b{font-family:'Gowun Batang',serif;font-size:22px}.flow .srv .tag{color:#c3cbda}
+.outs{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.arrow{grid-column:1/-1;text-align:center;color:var(--brass);font-size:14px;line-height:1.2}
+.arrow::before{content:'';display:block;width:2px;height:22px;background:var(--brass);margin:0 auto 4px}
+.steps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding-bottom:8px}
+.steps li{list-style:none;flex:1 0 200px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:15px}
+.steps li b{display:flex;align-items:center;gap:8px;font-size:16.5px;margin-bottom:4px}
+.steps li b i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--brass);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.steps ol{padding:0;margin:0;display:contents}
+h3.sub{margin-top:44px;font-size:24px}
+@media(max-width:600px){.outs{grid-template-columns:1fr}}
+</style>
+<section class="band" id="how"><div class="wrap">
+  <h2 data-k="h_h">Shop details and payment records meet on one server</h2>
+  <p class="lead" data-k="h_l">Merchants' words and coin taps flow into the server, which feeds the web and maps, the AI guide and settlement.</p>
+  <div class="flow">
+    <div class="box" data-k="b1"><b>Merchant</b>Tells the counter staff their hours and products<span class="tag">Entered on the counter PC</span></div>
+    <div class="box" data-k="b2"><b>Coin</b>Tapped on a shop reader to pay<span class="tag">NFC, then Wi-Fi / 5G</span></div>
+    <div class="arrow">↓</div>
+    <div class="box srv" data-k="b3"><b>Yeopjeon Hub server</b><span class="tag">Shop status · balances · tap log</span></div>
+    <div class="arrow">HTTPS</div>
+    <div class="outs">
+      <div class="box" data-k="b4"><b>Web + maps</b><span class="tag">Live board, touch map and shop info on the web</span></div>
+      <div class="box" data-k="b5"><b>AI guide</b><span class="tag">Earphone translation and directions, staff support</span></div>
+      <div class="box" data-k="b6"><b>Settlement</b><span class="tag">Per-shop settlement from the tap log</span></div>
+    </div>
+  </div>
+  <h3 class="sub" data-k="h_s">A visitor's day</h3>
+  <ol class="steps" id="steps"></ol>
+</div></section>
+<style>
+#impact{background:var(--soft)}
+.imp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);margin-top:28px;align-items:start}
+.money .r{margin:12px 0}.money .r div{height:34px;border-radius:6px;display:flex;align-items:center;padding:0 12px;color:#fff;font-weight:700;font-size:15px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--navy);color:#fff;font-weight:500}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.cmp div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14.5px}.cmp b{display:block;font-size:16px}
+.cmp div:last-child{border-color:var(--brass)}
+@media(max-width:900px){.imp,.cmp{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;color:var(--mut)}}
+</style>
+<section class="band" id="impact"><div class="wrap">
+  <h2 data-k="i_h">Local currency did raise shop sales</h2>
+  <p class="lead" data-k="i_l">In Gyeonggi Province, every ₩1,000,000 paid in local currency was linked to ₩570,000 in extra shop sales (Gyeonggi Research Institute, 2020). The coin brings that effect to Jeongneung Market, with every payment on record.</p>
+  <div class="imp">
+    <div class="money">
+      <div class="r"><div style="width:100%;background:var(--navy)" data-k="m1">Local currency paid ₩1,000,000</div></div>
+      <div class="r"><div style="width:57%;background:var(--brass)" data-k="m2">Extra shop sales ₩570,000</div></div>
+      <div class="src" data-k="m3">Effect of local currency on small-business sales in Gyeonggi (Gyeonggi Research Institute, 2020)</div>
+      <div class="cmp">
+        <div data-k="k1"><b>Local currency</b>Lifts shop sales.</div>
+        <div data-k="k2"><b>Problem</b>Paper leaves no record, and apps are hard for seniors.</div>
+        <div data-k="k3"><b>Yeopjeon</b>Taps are logged, and no app is needed.</div>
+      </div>
+    </div>
+    <table class="stack">
+      <thead><tr><th data-k="t0a">Gap</th><th data-k="t0b">Proposed solution</th><th data-k="t0c">Expected benefit</th></tr></thead>
+      <tbody>
+        <tr><td data-k="t1a">Merchants and data</td><td data-k="t1b">Counter + live board</td><td data-k="t1c">Older merchants reach customers</td></tr>
+        <tr><td data-k="t2a">Market and shoppers</td><td data-k="t2b">Web + touch map</td><td data-k="t2c">Fewer wasted trips</td></tr>
+        <tr><td data-k="t3a">Merchants and foreign visitors</td><td data-k="t3b">AI earphones + NFC coin</td><td data-k="t3c">Ask and pay easily</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+<style>
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:30px;position:relative}
+.road div{padding:0 12px 0 0}
+.road i{display:flex;align-items:center;font-style:normal}
+.road i b{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;flex:none}
+.road div:last-child i b{background:var(--brass)}
+.road i::after{content:'';flex:1;height:3px;background:var(--line);margin-left:8px}
+.road div:last-child i::after{display:none}
+.road h3{margin:12px 0 4px;font-size:21px}.road p{font-size:15px;color:var(--mut)}
+.close{font-family:'Gowun Batang',serif;font-size:clamp(24px,3vw,32px);margin-top:30px;color:var(--navy);font-weight:700;max-width:30ch}
+:root[data-theme=dark] .close{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .close{color:var(--gold)}}
+@media(max-width:600px){.road{grid-template-columns:1fr;gap:18px}.road i::after{display:none}}
+</style>
+<section class="band" id="next"><div class="wrap">
+  <h2 data-k="x_h">From Jeongneung Market to markets nationwide</h2>
+  <p class="lead" data-k="x_l">We turned a vacant cafe into a market hub with NFC coins, AI and a live-data server. It closes the three gaps, and other markets can reuse the model.</p>
+  <div class="road">
+    <div><i><b>1</b></i><h3 data-k="r1h">Pilot</h3><p data-k="r1p">at Jeongneung Market</p></div>
+    <div><i><b>2</b></i><h3 data-k="r2h">Measure</h3><p data-k="r2p">visits · sales · coin use</p></div>
+    <div><i><b>3</b></i><h3 data-k="r3h">Expand</h3><p data-k="r3p">to markets nationwide</p></div>
+  </div>
+  <p class="close" data-k="x_c">If merchants and shoppers reconnect, customers may return.</p>
+</div></section>
+<style>
+footer{background:#0c1424;color:#c9d0dc;font-size:14.5px}
+footer h2{color:#fff;font-size:30px}
+.ft{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);margin-top:22px}
+.ppl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.ppl div{background:#ffffff0d;border-radius:10px;padding:10px 12px}.ppl b{color:#fff;display:block;font-size:16px}
+.refs p{padding-left:2em;text-indent:-2em;font-size:13.5px;margin:0 0 8px;max-width:none;overflow-wrap:anywhere}
+footer .small{font-size:13px;color:#9aa4b5}
+@media(max-width:900px){.ft{grid-template-columns:1fr}}
+</style>
+<footer class="band" id="team"><div class="wrap">
+  <h2>Team Galaxy Store</h2>
+  <div class="ft">
+    <div>
+      <div data-k="f_l">Korea University · The Future of Communication – Jeongneung Smart Innovation Conference, January 2027</div>
+      <div class="ppl"><div data-k="pp1"><b>Kim Siwan</b>김시완</div><div data-k="pp2"><b>Kim Sungmo</b>김성모</div><div data-k="pp3"><b>Seo Musung</b>서무성</div><div data-k="pp4"><b>Yoon Dohyeon</b>윤도현</div></div>
+      <p data-k="f_c">Contact: yammy@korea.ac.kr<br>Sponsors: Korea University, Samsung Nexus Telecom</p>
+      <p class="small" data-k="f_n">The conference and sponsors are a fictional setting for a course project. The original floor plan is an AI-generated image provided for the assignment; the proposed plan, diagrams and 3D model were made by the team with AI assistance and Blender. Shop details and amounts on the screens are sample data.</p>
+    </div>
+    <div class="refs">
+      <p>Cha, H. A. (2026, May 24). 한국여행 최고인데 "결제하다 멘붕"... 돈 쓰기도 힘겨운 외국인 [Korea trips are great, but paying is a shock: Foreigners struggle even to spend]. <i>Money Today</i>. https://www.mt.co.kr/article/2026052413381924159</p>
+      <p>Gyeonggi Research Institute. (2020). 지역화폐의 경기도 소상공인 매출액 영향 분석 (2019년 1~4분기 종합) [Effects of local currency on small-business sales in Gyeonggi-do].</p>
+      <p>Jang, Y. H. (2022, November 21). 14년간 전통시장 200개 사라졌다…흔들리는 '골목상권' [200 traditional markets vanished in 14 years: Neighborhood commerce shaken]. <i>Financial News</i>. https://www.fnnews.com/news/202211211136407966</p>
+      <p>Kim, N. H. (2024, November 22). 늙어가는 전통시장…800억 투입해도 고령화 못 막았다 [Aging traditional markets: 80 billion won could not stop it]. <i>Newsis</i>. https://mobile.newsis.com/view/NISX20241122_0002968971</p>
+      <p>Korea Heritage Service. (n.d.). <i>Royal tombs of the Joseon Dynasty</i>. Retrieved December 7, 2026, from https://royal.khs.go.kr/ENG/contents/E106010000.do</p>
+      <p>Korea Tourism Organization. (2026, March 11). 정릉시장 [Jeongneung Market]. https://access.visitkorea.or.kr/ms/detail.do?cotId=f6a3b62b-e95f-44d9-ad1f-df14e9a85a0c</p>
+      <p>Kwon, H. J. (2025, January 4). '역대급 성장' 대형마트 맹추격…연매출 30조 돌파 코앞 ['Record growth': Chasing large marts, annual sales near 30 trillion won]. <i>Newsis</i>. https://www.newsis.com/view/NISX20250103_0003020386</p>
+      <p>NXP Semiconductors. (2016). <i>PN7120 antenna design and matching guide</i> (Application Note AN11564, Rev. 1.1).</p>
+      <p>Yeo, H. S., &amp; Kim, D. H. (2021). 지역사랑상품권 부정유통 방지 대책연구 [A study on preventing illicit circulation of local gift certificates]. Korea Research Institute for Local Administration.</p>
+    </div>
+  </div>
+</div></footer>
+
+<script>
+{
+const KO={
+brand:'엽전 허브',n1:'3D 둘러보기',n2:'왜 필요한가',n3:'해결 방법',n4:'공간 안내',n5:'엽전 카드',n6:'작동 방식',n7:'기대 효과',n8:'팀',
+conf:'The Future of Communication · Jeongneung Smart Innovation Conference · 2027년 1월',h1:'엽전 허브',sub:'Yeopjeon Hub: Reconnecting Jeongneung Market with NFC Coins, Live Data, and AI',
+hp:'정릉시장 앞 빈 카페를 시장 안내소로 바꿉니다. 상인의 가게 정보는 실시간 데이터로, 손님의 돈은 엽전 모양 NFC 카드로, 외국인 방문객의 말은 AI 이어폰으로 시장과 다시 이어집니다.',
+f1:'엽전 충전 보너스',f2v:'약 115곳',f2:'가게 정보를 한곳에',f3:'세 공간 · 12개 장치',tl:'Team Galaxy Store · 고려대학교 — 김시완, 김성모, 서무성, 윤도현',
+hint:'드래그로 돌리기 · 휠이나 두 손가락으로 확대 · 번호를 누르면 설명',vs:'거리',vo:'전경',vi:'내부',vp:'위에서',vf:'따라 걷기',
+w_h:'시장보다 먼저, 연결이 끊겼습니다',w_l:'전통시장은 2006년 1,610곳에서 2023년 1,393곳으로 줄었습니다 (Jang, 2022; Kwon, 2025). 손님은 줄고 상인은 나이 들고 있습니다.',
+w_c1:'시장 한 곳의 하루 손님 수, 2019 → 2023',w_s1:'시장당 하루 평균 손님 (Kwon, 2025)',w_c2:'60세 이상 시장 상인의 비율 (2022)',w_s2:'시장 상인 중 60세 이상 (Kim, 2024)',
+g1h:'상인과 데이터',g1p:'시장 상인의 57.6%가 60세 이상입니다. 앱으로 가게 정보를 올리기 어렵습니다 (Kim, 2024).',g2h:'시장과 손님',g2p:'약 115개 가게의 영업시간이 제각각이고, 한곳에 모여 있지 않습니다 (Korea Tourism Organization, 2026).',g3h:'상인과 외국인 방문객',g3p:'많은 외국인 방문객이 전통시장에서 결제하기를 어려워합니다 (Cha, 2026).',
+s_h:'세 가지 서비스를 하나의 서버로 잇습니다',s_l:'가게 정보, 결제 기록, 통역이 모두 엽전 허브 서버를 거칩니다. 상인은 앱을 배우지 않아도 되고, 방문객은 말이 통하지 않아도 장을 볼 수 있습니다.',
+s1h:'실시간 시장 정보',s1e:'Live market data',s1p:'상인이 카운터 직원에게 영업시간과 파는 물건을 말하면, 직원이 AI로 정리해 라이브 보드·터치 지도·웹에 바로 올립니다.',s1f:'해결: 상인과 데이터 · 시장과 손님',
+s2h:'NFC 엽전',s2e:'NFC yeopjeon',s2p:'₩10,000을 내면 ₩11,500이 든 엽전 카드를 받습니다. 온누리상품권 10% 할인보다 큰 혜택입니다. 가게 단말기에 탭할 때마다 결제가 차감되고 기록됩니다.',s2f:'해결: 상인과 외국인 방문객 · 시장과 손님',
+s3h:'AI 통역 이어폰',s3e:'AI earphones',s3p:'방문객은 AI 이어폰을 빌려 상인과 통역된 대화를 나누고, 실시간 가게 정보로 길 안내를 받습니다. 카운터 직원도 AI 통역으로 외국인 방문객을 돕습니다.',s3f:'해결: 상인과 외국인 방문객',
+p_h:'세 공간, 열두 가지 장치',p_l:'9.5 × 14.5 m 건물과 앞쪽 베란다를 세 공간으로 나눴습니다. 번호를 누르면 위 3D 모델에서 그 장치로 이동합니다.',a1:'메인 공간',a2:'박물관',a3:'베란다',
+c_h:'상평통보를 닮은 NFC 결제 카드',c_l:'조선의 동전 상평통보처럼 가운데 네모 구멍 둘레에 정·릉·시·장 네 글자를 새겼습니다. 위·아래·오른쪽·왼쪽 순서로 읽습니다.',
+cl0:'<b>앞판</b>황동 마감 폴리머',cl1:'<b>NFC 인레이</b>코일 + 칩',cl2:'<b>뒷판</b>단말기에 대는 면',cex:'층 나누기',cpr:'₩10,000을 충전하면 · +15%',
+c1:'<b>신호 경로</b> — 엽전을 가게 단말기에 대면 13.56 MHz NFC로 읽고, 단말기는 Wi-Fi나 5G로 서버에 기록합니다.',c2:'<b>세 겹 구조</b> — 지름 50 mm. 앞판과 뒷판 사이에 안테나 코일과 칩이 든 인레이를 넣습니다.',c3:'<b>금속 대신 폴리머</b> — 금속은 NFC 안테나 성능을 떨어뜨리므로 겉면은 황동 느낌의 폴리머로 만듭니다 (NXP Semiconductors, 2016).',c4:'<b>앱이 필요 없음</b> — 탭 한 번으로 결제와 기록이 끝나서 어르신 상인도 쓰기 쉽습니다.',
+cnote:'한계: 15% 보너스는 악용될 수 있어 월 충전 한도가 필요합니다 (Yeo &amp; Kim, 2021).',
+h_h:'가게 정보와 결제 기록이 한 서버에 모입니다',h_l:'상인의 말과 엽전의 탭이 서버로 들어가고, 서버는 웹·지도, AI 안내, 정산으로 내보냅니다.',
+b1:'<b>상인</b>카운터 직원에게 영업시간과 품목을 전달<span class="tag">카운터 PC로 입력</span>',b2:'<b>엽전</b>가게 단말기에 탭해서 결제<span class="tag">NFC, 그다음 Wi-Fi / 5G</span>',b3:'<b>엽전 허브 서버</b><span class="tag">가게 상태 · 잔액 · 탭 기록</span>',
+b4:'<b>웹 + 지도</b><span class="tag">라이브 보드, 터치 지도, 웹의 가게 정보</span>',b5:'<b>AI 안내</b><span class="tag">이어폰 통역·길 안내, 직원 통역 지원</span>',b6:'<b>정산</b><span class="tag">탭 기록으로 가게별 정산</span>',h_s:'방문객의 하루',
+i_h:'지역화폐는 실제로 가게 매출을 늘렸습니다',i_l:'경기도에서는 지역화폐 100만 원이 쓰일 때 가게 매출이 57만 원 늘었습니다 (Gyeonggi Research Institute, 2020). 엽전은 이 효과를 기록이 남는 방식으로 정릉시장에 가져옵니다.',
+m1:'지역화폐 사용 ₩1,000,000',m2:'추가 매출 ₩570,000',m3:'경기도 지역화폐의 소상공인 매출 효과 (Gyeonggi Research Institute, 2020)',
+k1:'<b>지역화폐</b>가게 매출을 끌어올립니다.',k2:'<b>문제</b>종이는 기록이 남지 않고, 앱은 어르신에게 어렵습니다.',k3:'<b>엽전</b>탭이 기록되고, 앱이 필요 없습니다.',
+t0a:'끊긴 연결',t0b:'해결 방법',t0c:'기대 효과',t1a:'상인과 데이터',t1b:'카운터 + 라이브 보드',t1c:'나이 든 상인도 손님에게 닿습니다',t2a:'시장과 손님',t2b:'웹 + 터치 지도',t2c:'헛걸음이 줄어듭니다',t3a:'상인과 외국인 방문객',t3b:'AI 이어폰 + NFC 엽전',t3c:'쉽게 묻고 쉽게 냅니다',
+x_h:'정릉시장에서 시작해 전국 시장으로',x_l:'빈 카페를 NFC 엽전, AI, 실시간 데이터 서버를 갖춘 시장 허브로 바꿨습니다. 세 가지 끊긴 연결을 잇고, 다른 시장도 같은 방식을 쓸 수 있습니다.',
+r1h:'시범 운영',r1p:'정릉시장에서 시작',r2h:'측정',r2p:'방문 · 매출 · 엽전 사용량',r3h:'확산',r3p:'전국의 전통시장으로',x_c:'상인과 손님이 다시 이어지면, 손님은 돌아올 수 있습니다.',
+f_l:'고려대학교 · The Future of Communication – Jeongneung Smart Innovation Conference, 2027년 1월',pp1:'<b>김시완</b>Kim Siwan',pp2:'<b>김성모</b>Kim Sungmo',pp3:'<b>서무성</b>Seo Musung',pp4:'<b>윤도현</b>Yoon Dohyeon',
+f_c:'문의: yammy@korea.ac.kr<br>후원: Korea University, Samsung Nexus Telecom',f_n:'학술대회와 후원사는 수업 과제를 위한 가상 설정입니다. 기존 평면도는 과제로 제공된 AI 생성 이미지이며, 제안 평면도·도식·3D 모델은 팀이 AI의 도움과 Blender로 만들었습니다. 화면 속 가게 정보와 금액은 예시 데이터입니다.'
+};
+const U={en:{dusk:'Dusk',day:'Day',back:'Show back',front:'Show front',load:'Loading the 3D model…',mb:'MB',fail:"Couldn't load the 3D model. Please refresh the page.",nogl:"This browser can't show 3D. You can still read about the project below.",slow:"The 3D model hasn't opened yet. Check your connection and refresh.",close:'Close',prev:'← Previous',next:'Next →',go:'See in 3D',plan:'Floor plan: museum, main space, veranda and the 12 features',coin:'3D model of the coin card. Use the slider to separate its layers.',cv:'3D model of Yeopjeon Hub. Drag to look around.',nav:'Sections',view:'View'},
+ ko:{dusk:'저녁',day:'낮',back:'뒷면 보기',front:'앞면 보기',load:'3D 모델을 불러오는 중…',mb:'MB',fail:'3D 모델을 불러오지 못했습니다. 새로고침해 보세요.',nogl:'이 브라우저에서는 3D를 표시할 수 없습니다. 아래에서 프로젝트 내용을 읽어 보세요.',slow:'3D 모델이 아직 열리지 않았습니다. 인터넷 연결을 확인하고 새로고침해 주세요.',close:'닫기',prev:'← 이전',next:'다음 →',go:'3D에서 보기',plan:'평면도: 박물관, 메인 공간, 베란다와 12개 장치 위치',coin:'엽전 카드 3D 모델. 슬라이더로 층을 나눠 볼 수 있습니다.',cv:'엽전 허브 3D 모델. 드래그해서 돌려 볼 수 있습니다.',nav:'섹션',view:'시점'}};
+const ITEMS=[
+ {n:1,p:[7.7,6.0,1.5],en:['Staffed counter','Main space','Merchants and data','Merchants tell staff their hours and products, and staff use AI to post them to the live board, touch map and web. Staff also issue, top up and settle coin cards, and help foreign visitors with AI translation.'],ko:['안내·교환 카운터','메인 공간','상인과 데이터','상인이 영업시간과 파는 물건을 말하면 직원이 AI로 정리해 라이브 보드·터치 지도·웹에 올립니다. 엽전 카드 발급·충전·정산을 돕고, 외국인 방문객에게는 AI 통역으로 응대합니다.']},
+ {n:2,p:[9.0,2.15,1.9],en:['Coin kiosks ×3','Main space','Merchants and foreign visitors','Issue and top up coin cards without staff: insert ₩10,000 and get ₩11,500. Balance checks and refunds too, in Korean, English, Chinese and Japanese.'],ko:['엽전 키오스크 ×3','메인 공간','상인과 외국인 방문객','직원 없이 엽전 카드를 발급하고 충전합니다. ₩10,000을 넣으면 ₩11,500이 충전됩니다. 잔액 확인과 환불도 되고, 한국어·영어·중국어·일본어를 지원합니다.']},
+ {n:3,p:[4.2,2.05,2.1],en:['AI earphone dock','Main space','Merchants and foreign visitors','Visitors borrow AI translation earphones. They translate conversations with merchants in real time and guide visitors to open shops using live shop data.'],ko:['AI 이어폰 대여대','메인 공간','상인과 외국인 방문객','방문객이 AI 통역 이어폰을 빌려 갑니다. 상인과의 대화를 실시간으로 통역하고, 실시간 가게 정보로 열려 있는 가게까지 길을 안내합니다.']},
+ {n:4,p:[6.5,12.3,2.8],en:['Live board','Main space','Market and shoppers','Shows which of about 115 shops are open now and when they close, as a map and a list. Updates from the counter appear at once.'],ko:['라이브 보드','메인 공간','시장과 손님','약 115개 가게가 지금 열려 있는지, 언제 닫는지를 지도와 목록으로 보여 줍니다. 카운터에서 올린 정보가 바로 반영됩니다.']},
+ {n:5,p:[6.3,10.35,1.2],en:['Coin bench','Main space','A place to rest','A round bench shaped like a coin seen from above, with a planter in its square hole. A spot to rest and to take photos.'],ko:['코인 벤치','메인 공간','쉼터','위에서 보면 엽전 모양인 둥근 벤치입니다. 가운데 네모 구멍에 화분을 두어 쉬어 가는 자리이자 사진 찍는 자리가 됩니다.']},
+ {n:6,p:[3.9,10.95,1.9],en:['Photo nook','Main space','Merchants and data',"A small photo stand where staff shoot merchants' products for the web and map. One photo makes a shop listing richer."],ko:['상품 촬영 코너','메인 공간','상인과 데이터','상인이 가져온 상품을 직원이 찍어 웹과 지도에 올리는 작은 촬영대입니다. 사진 한 장으로 가게 정보가 풍성해집니다.']},
+ {n:7,p:[0.45,6.6,2.8],en:['History panels','Museum',"The market's story","Walk through the market's story: stalls along the Jeongneungcheon stream in the 1960s, competition with big marts in the 1990s, the streamside fair since 2014, and the Yeopjeon Hub in 2027. A mural, The Story of Jeongneung Market, fills the north wall."],ko:['시장 역사 패널','박물관','시장의 이야기','1960년대 정릉천 물길의 좌판, 1990년대 대형마트와의 경쟁, 2014년 이후 개울장과 2027년 엽전 허브까지 시장의 이야기를 걸으며 읽습니다. 북쪽 벽에는 벽화 ‘정릉시장 이야기’가 있습니다.']},
+ {n:8,p:[1.45,6.7,1.7],en:['Showcases','Museum',"The market's story",'Old market objects on display: coins, a balance scale and abacus, and onggi jars. The area has a roof but no front wall, so people walk straight in from the street.'],ko:['진열장','박물관','시장의 이야기','엽전, 저울과 주판, 옹기처럼 시장에서 쓰던 물건을 전시합니다. 지붕만 덮인 열린 공간이라 길에서 바로 들어올 수 있습니다.']},
+ {n:9,p:[4.66,-4.0,1.6],en:['Touch map','Veranda','Market and shoppers',"A street-side touchscreen showing shops and whether they're open, the Jeongneungcheon stream, and the way to Jeongneung, a UNESCO-listed royal tomb (Korea Heritage Service, n.d.)."],ko:['터치 지도','베란다','시장과 손님','길가에서 바로 쓰는 터치스크린입니다. 가게 위치와 영업 여부, 정릉천, 유네스코 세계유산 정릉으로 가는 길을 보여 줍니다 (Korea Heritage Service, n.d.).']},
+ {n:10,p:[8.45,-4.0,2.1],en:['Coin sign','Veranda','Merchants and foreign visitors','Introduces the coin in several languages: +15% when you exchange, then exchange · tap · enjoy. A large coin sculpture hangs above it.'],ko:['엽전 안내판','베란다','상인과 외국인 방문객','여러 언어로 엽전을 소개합니다. 바꾸면 +15%, 그리고 바꾸기 · 찍기 · 즐기기 세 단계입니다. 위에는 큰 엽전 조형물이 걸려 있습니다.']},
+ {n:11,p:[0.65,13.9,2.2],en:['Network rack','Storage','Server link','Network gear linking the hub server and shop readers. Coin taps reach the server through here over Wi-Fi and 5G.'],ko:['네트워크 랙','창고','서버 연결','허브 서버와 가게 단말기를 잇는 통신 장비입니다. 엽전 탭 기록이 Wi-Fi와 5G로 이곳을 거쳐 서버에 모입니다.']},
+ {n:12,p:[2.45,-3.6,0.4],en:['Ramp 1:12','Veranda','Open to everyone','A 1:12 ramp so wheelchairs and strollers can reach the museum entrance.'],ko:['경사로 1:12','베란다','누구나 들어오기','휠체어와 유모차가 박물관 쪽 입구로 오를 수 있는 1:12 경사로입니다.']}
+];
+const SPACES=[
+ {p:[6.4,7.4,.05],m:'75 m²',en:['Main space','The indoor space with the counter, three kiosks, the AI earphone dock and the live board. Merchants and visitors both meet the hub here.'],ko:['메인 공간','카운터, 키오스크 3대, AI 이어폰 대여대, 라이브 보드가 있는 실내 공간입니다. 상인과 방문객이 모두 이곳에서 허브를 만납니다.']},
+ {p:[1.75,4.2,.05],m:'44 m²',en:['Museum',"A roofed open area turned into a walk-through museum of the market's history. An open door in the glass partition links it to the main space."],ko:['박물관','지붕만 덮인 열린 공간을 시장의 역사를 걸으며 보는 박물관으로 꾸몄습니다. 유리 칸막이의 열린 문으로 메인 공간과 이어집니다.']},
+ {p:[6.5,-2.0,.05],m:'24 m²',en:['Veranda','A deck facing the street. The touch map and the multilingual coin sign draw passers-by into the hub.'],ko:['베란다','길과 맞닿은 데크입니다. 터치 지도와 다국어 엽전 안내판이 지나가는 사람을 허브로 이끕니다.']},
+ {p:[4.9,13.5,.05],m:'',en:['Storage · WCs',"Storage with the network rack, plus women's and men's restrooms, at the back."],ko:['창고 · 화장실','뒤쪽에 창고(네트워크 랙)와 여자·남자 화장실이 있습니다.']}
+];
+const STEPS={en:[['Check the touch map','See open shops and the way from the veranda.'],['Top up a coin','Put ₩10,000 into a kiosk and get ₩11,500.'],['Rent earphones',"Borrow AI earphones if you don't share a language."],['Tap at a shop','Touch the coin to the reader to pay and record.'],['Return and settle','Return the earphones and get your balance refunded.']],
+ ko:[['터치 지도 보기','베란다에서 열린 가게와 길을 확인합니다.'],['엽전 충전','키오스크에 ₩10,000을 넣고 ₩11,500을 받습니다.'],['이어폰 대여','말이 안 통하면 AI 이어폰을 빌립니다.'],['가게에서 탭','엽전을 단말기에 대면 결제와 기록이 끝납니다.'],['반납 · 정산','이어폰을 돌려주고 남은 잔액은 환불받습니다.']]};
+const PL={en:{main:'Main space',mus:'Museum',ver:'Veranda',sto:'Storage',st:'Street · Jeongneungcheon →'},ko:{main:'메인 공간',mus:'박물관',ver:'베란다',sto:'창고',st:'거리 · 정릉천 →'}};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EN={};document.querySelectorAll('[data-k]').forEach(e=>{EN[e.dataset.k]=e.innerHTML});
+const subs=[];
+const Y=window.YH={lang:'en',ITEMS,SPACES,U:k=>U[Y.lang][k],it:it=>it[Y.lang],on:f=>{subs.push(f)}};
+const DC=[5413,4723,4672,4536,3994];
+$('#ch').innerHTML=DC.map(v=>`<div>${v.toLocaleString('en-US')}<i style="height:${(v/5600*80).toFixed(1)}%"></i></div>`).join('');
+$('#chy').innerHTML=[2019,2020,2021,2022,2023].map(y=>`<span>${y}</span>`).join('');
+function plan(){
+ const L=PL[Y.lang],Yy=y=>14.6-y,r=(x0,y0,x1,y1,f)=>`<rect x="${x0}" y="${Yy(y1)}" width="${x1-x0}" height="${y1-y0}" fill="${f}"/>`;
+ let s=r(0,-0.9,3.5,0,'#ddd6c8')+r(1.75,-6.3,3.15,-0.9,'#d4cdbf')+r(3.5,-4,9.5,0,'#c9a477')+r(5.85,-4.9,7.35,-4,'#bfa27d')+r(0,0,3.5,12.43,'#ead9b4')+r(3.5,0,9.5,12.43,'#d9e1ea')+r(.2,12.57,3.43,14.35,'#e6e1d6')+r(3.57,12.57,6.4,14.35,'#e6e1d6')+r(6.5,12.57,9.35,14.35,'#e6e1d6');
+ const W='#3a4252';
+ s+=r(9.35,.2,9.5,14.3,W)+r(.2,14.35,9.3,14.5,W)+r(.05,12.5,.2,14.4,W)+r(3.43,12.43,3.57,14.4,W)+r(6.4,12.6,6.5,14.4,W)+r(.2,12.43,9.35,12.57,W)+r(3.43,10.15,3.57,12.43,W)+r(3.47,.4,3.53,10.15,'#7c8aa0')+r(3.6,.1,9.2,.18,'#7c8aa0');
+ for(const y of [.2,4.55,8.85,12.5,14.3])for(const x of [.2,9.3])s+=r(x-.2,y-.2,x+.2,y+.2,W);
+ s+=r(7.35,4.2,8.05,8.8,'#b58c57')+r(9.04,.84,9.36,3.46,'#2a3040')+r(3.89,.94,4.12,3.16,'#2a3040')+r(4.75,12.3,8.25,12.43,'#2a3040')+`<circle cx="6.3" cy="${Yy(10.35)}" r=".95" fill="#c9a477"/>`+r(1.13,1.85,1.77,2.95,'#8fa7a4')+r(1.13,6.15,1.77,7.25,'#8fa7a4')+r(1.13,10.05,1.77,11.15,'#8fa7a4')+r(.1,.55,.22,12.15,'#8a6a3a')+r(3.68,-4.08,5.64,-3.96,'#2a3040')+r(7.58,-4.06,9.31,-3.96,'#2a3040');
+ const lab=(x,y,t,z=.42,w=700,c='#17284a')=>`<text x="${x}" y="${Yy(y)}" font-size="${z}" font-weight="${w}" fill="${c}" text-anchor="middle">${esc(t)}</text>`;
+ s+=lab(6.4,6.8,L.main)+lab(6.4,6.25,'75 m²',.36,400)+lab(2.6,5.35,L.mus,.4)+lab(2.6,4.85,'44 m²',.34,400)+lab(6.5,-2.1,L.ver,.4)+lab(6.5,-2.6,'24 m²',.34,400)+lab(1.8,13.35,L.sto,.32,500)+lab(4.95,13.35,'WC',.32,500)+lab(7.9,13.35,'WC',.32,500)+lab(4.75,-7.4,L.st,.38,500,'currentColor');
+ s+=`<g transform="translate(9.6 ${Yy(-5.7)})"><path d="M0 -.5 L.3 .3 L0 .15 L-.3 .3Z" fill="currentColor"/><text y=".8" font-size=".32" text-anchor="middle" fill="currentColor">N</text></g>`;
+ const pos={1:[7.7,5.2],2:[8.55,2.15],3:[4.5,2.05],4:[6.5,11.85],5:[6.3,10.35],6:[3.95,10.95],7:[.65,8.8],8:[1.45,4.4],9:[4.66,-4.7],10:[8.45,-4.7],11:[.75,13.4],12:[2.45,-3.4]};
+ s+=ITEMS.map(it=>{const [x,y]=pos[it.n];return `<g class="pin" tabindex="0" role="button" aria-label="${it.n}. ${esc(Y.it(it)[0])}" data-go="${it.n}"><circle cx="${x}" cy="${Yy(y)}" r=".36" fill="#17284a" stroke="#fff" stroke-width=".07"/><text x="${x}" y="${Yy(y)+.14}" font-size=".38" font-weight="700" fill="#fff" text-anchor="middle">${it.n}</text></g>`}).join('');
+ const sv=$('#plan');sv.innerHTML=s;sv.setAttribute('aria-label',Y.U('plan'));
+}
+function setLang(l,save){
+ Y.lang=l==='ko'?'ko':'en';document.documentElement.lang=Y.lang;
+ document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k,v=Y.lang==='ko'?KO[k]:EN[k];if(v!=null)e.innerHTML=v});
+ $('#l-en').setAttribute('aria-pressed',Y.lang==='en');$('#l-ko').setAttribute('aria-pressed',Y.lang==='ko');
+ $('#items').innerHTML=ITEMS.map(it=>{const t=Y.it(it),o=it[Y.lang==='ko'?'en':'ko'];return `<div class="it"><h3><span>${it.n}</span>${esc(t[0])}</h3><div class="w">${esc(o[0])} · ${esc(t[1])} · ${esc(t[2])}</div><p>${esc(t[3])}</p><button data-go="${it.n}">${esc(Y.U('go'))}</button></div>`}).join('');
+ $('#steps').innerHTML=STEPS[Y.lang].map((s,i)=>`<li><b><i>${i+1}</i>${esc(s[0])}</b>${esc(s[1])}</li>`).join('');
+ plan();
+ $('nav').setAttribute('aria-label',Y.U('nav'));$('.v-ctrl .grp').setAttribute('aria-label',Y.U('view'));$('#cc').setAttribute('aria-label',Y.U('coin'));$('#cv').setAttribute('aria-label',Y.U('cv'));
+ const m=$('#vmsg');if(m&&$('#vload')&&m.dataset.s)m.textContent=Y.U(m.dataset.s);
+ for(const f of subs)f();
+ if(save){try{localStorage.setItem('yh-lang',Y.lang)}catch(e){}}
+}
+Y.setLang=setLang;
+$('#l-en').onclick=()=>setLang('en',true);$('#l-ko').onclick=()=>setLang('ko',true);
+let saved=null;try{saved=localStorage.getItem('yh-lang')}catch(e){}
+setLang(saved==='ko'?'ko':'en');
+$('#vmsg').dataset.s='load';
+setTimeout(()=>{const m=$('#vmsg');if(m&&$('#vload')){m.dataset.s='slow';m.textContent=Y.U('slow')}},40000);
+}
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.163.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.163.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+{
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOBILE=matchMedia('(max-width: 640px), (pointer: coarse)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const Y=window.YH,ITEMS=Y.ITEMS,SPACES=Y.SPACES;
+/* ---------- 3D: hub ---------- */
+const host=$('#viewer'),cv=$('#cv');
+const P=(x,y,z=0)=>new THREE.Vector3(x,z,-y);
+const G=-0.45;
+function gz(x,y){
+ if(x>=5.85&&x<=7.35&&y<-4&&y>=-4.9)return G+.15*(Math.min(2,Math.max(0,Math.floor((y+4.9)/.3)))+1);
+ if(x>=1.75&&x<=3.15&&y<-.9&&y>=-6.3)return G+(y+6.3)/5.4*(-G);
+ if(x>=0&&x<=9.5&&y>=0&&y<=14.5)return 0;
+ if(x>=0&&x<3.5&&y>=-.9&&y<0)return 0;
+ if(x>=3.5&&x<=9.5&&y>=-4&&y<0)return 0;
+ return G;
+}
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:!MOBILE||devicePixelRatio<2,alpha:true,powerPreference:'high-performance'})}catch(e){{const m=$('#vmsg');m.dataset.s='nogl';m.textContent=Y.U('nogl')}$('#vbar').parentNode.remove()}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog('#e2eaeb',48,150);
+const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;
+const cam=new THREE.PerspectiveCamera(42,1,.1,600);
+const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.49;ctl.minDistance=2;ctl.maxDistance=95;ctl.screenSpacePanning=true;
+const hemi=new THREE.HemisphereLight('#dfe9f2','#9a8f7c',.9);scene.add(hemi);
+const sun=new THREE.DirectionalLight('#fff1da',2.6);sun.castShadow=true;
+const SC=sun.shadow.camera;SC.left=-26;SC.right=26;SC.top=26;SC.bottom=-26;SC.near=1;SC.far=140;sun.shadow.mapSize.set(MOBILE?1024:2048,MOBILE?1024:2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;
+const sunT=new THREE.Object3D();sunT.position.copy(P(5,-3,0));scene.add(sunT,sun);sun.target=sunT;
+function sunDir(az,el){const a=az*Math.PI/180,e=el*Math.PI/180;return P(Math.cos(e)*Math.sin(a),Math.cos(e)*Math.cos(a),Math.sin(e)).multiplyScalar(60)}
+const warm=[P(6.3,3.5,2.5),P(6.3,9.5,2.5),P(1.8,6,2.6),P(6.5,-2,2.4)].map(p=>{const l=new THREE.PointLight('#ffc98a',0,12,1.5);l.position.copy(p);scene.add(l);return l});
+
+const S={screens:new Set(),lites:new Set(),win:new Set(),haze:[],items:{},roof:null,pick:[],heads:[],tails:[]};
+function fit(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(fit);ro.observe(host);fit();
+
+/* views */
+const VIEWS={
+ street:{pos:P(1.5,-10.2,1.25),tgt:P(6.2,-1.5,1.9),roof:true},
+ overview:{pos:P(0.5,-25,12.5),tgt:P(4.8,1.5,1.2),roof:true},
+ interior:{pos:P(-3.5,-6.5,15.5),tgt:P(4.9,6.0,0),roof:false},
+ plan:{pos:P(4.75,3.85,25),tgt:P(4.75,4.1,0),roof:false},
+ follow:{roof:true}
+};
+let mode='overview',tween=null,follow=null,sel=0;
+function aspectScale(v){const a=cam.aspect;return a<1?1/Math.pow(a,.55):1}
+function fly(pos,tgt,dur=1.3){
+ if(RM||dur===0){cam.position.copy(pos);ctl.target.copy(tgt);ctl.update();return}
+ tween={p0:cam.position.clone(),t0:ctl.target.clone(),p1:pos.clone(),t1:tgt.clone(),s:performance.now(),d:dur*1000};
+}
+function setRoof(on){if(S.roof)S.roof.visible=on}
+function setView(k,instant){
+ mode=k;follow=null;
+ document.querySelectorAll('.v-ctrl .grp:first-child button').forEach(b=>b.setAttribute('aria-pressed',b.id==='v-'+k));
+ const v=VIEWS[k];setRoof(v.roof);ctl.enabled=k!=='follow';
+ if(k==='follow'){follow=S.walkers.find(w=>w.tour)||S.walkers[0];return}
+ const d=v.pos.clone().sub(v.tgt).multiplyScalar(aspectScale());
+ fly(v.tgt.clone().add(d),v.tgt,instant?0:1.3);
+}
+for(const k of Object.keys(VIEWS))$('#v-'+k).onclick=()=>setView(k);
+
+/* day / dusk */
+let dusk=false;
+function setDusk(on){
+ dusk=on;host.classList.toggle('dusk',on);$('#v-dusk').setAttribute('aria-pressed',on);$('#v-dusk').textContent=Y.U(on?'day':'dusk');
+ sun.position.copy(sunT.position).add(on?sunDir(240,9):sunDir(200,38));sun.color.set(on?'#ff9b5c':'#fff1da');sun.intensity=on?1.1:2.6;
+ hemi.color.set(on?'#46557e':'#dfe9f2');hemi.groundColor.set(on?'#2b241f':'#9a8f7c');hemi.intensity=on?.55:.9;
+ scene.fog.color.set(on?'#94677a':'#e2eaeb');scene.environmentIntensity=on?.3:.55;
+ for(const m of S.screens)m.emissiveIntensity=on?1.1:.45;
+ for(const m of S.lites)m.emissiveIntensity=on?2.2:.5;
+ for(const m of S.win)m.emissiveIntensity=on?2.4:0;
+ for(const m of S.haze)m.color.set(on?(m.userData.far?'#5b5672':'#3b3d57'):(m.userData.far?'#b4c3cf':'#93a6b2'));
+ for(const l of warm)l.intensity=on?14:0;
+ for(const m of S.heads)m.emissiveIntensity=on?3:.2;for(const m of S.tails)m.emissiveIntensity=on?2.5:.3;
+ renderer.toneMappingExposure=on?1.15:1.05;
+}
+$('#v-dusk').onclick=()=>{const s0=sel;if(s0)hl(s0,false);setDusk(!dusk);if(s0)hl(s0,true)};
+
+/* markers */
+const marks=$('#marks');
+const MK=ITEMS.map(it=>{const b=document.createElement('button');b.className='mk';b.textContent=it.n;b.setAttribute('aria-label',`${it.n}. ${Y.it(it)[0]}`);b.onclick=()=>select(it.n);marks.appendChild(b);return {b,v:P(...it.p),n:it.n,ext:[9,10,12].includes(it.n)}});
+const ZL=SPACES.map(sp=>{const b=document.createElement('button');b.className='zl';b.onclick=()=>showSpace(sp);marks.appendChild(b);return {b,sp,v:P(...sp.p)}});
+let spShown=null;
+function relabel(){for(const z of ZL){const t=Y.it(z.sp)[0];z.b.textContent=z.sp.m?`${t} ${z.sp.m}`:t}MK.forEach((m,i)=>m.b.setAttribute('aria-label',`${m.n}. ${Y.it(ITEMS[i])[0]}`));$('#v-dusk').textContent=Y.U(dusk?'day':'dusk');if(panel.classList.contains('on')){if(sel)fillItem(sel);else if(spShown)showSpace(spShown)}}
+const tmp=new THREE.Vector3();
+function place(){
+ const w=host.clientWidth,h=host.clientHeight,inner=mode==='interior'||mode==='plan';
+ for(const m of MK){
+  const show=mode!=='follow'&&(inner||m.ext);tmp.copy(m.v).project(cam);
+  const vis=show&&tmp.z<1&&Math.abs(tmp.x)<1.05&&Math.abs(tmp.y)<1.05;
+  m.b.classList.toggle('on',vis);m.b.classList.toggle('sel',m.n===sel);
+  if(vis)m.b.style.transform=`translate(${(tmp.x+1)/2*w}px,${(1-tmp.y)/2*h}px)`;
+ }
+ for(const z of ZL){tmp.copy(z.v).project(cam);const vis=inner&&tmp.z<1&&Math.abs(tmp.x)<1&&Math.abs(tmp.y)<1;z.b.classList.toggle('on',vis);if(vis){z.b.style.left=((tmp.x+1)/2*w)+'px';z.b.style.top=((1-tmp.y)/2*h)+'px'}}
+}
+
+/* info panel + selection */
+const panel=$('#panel');
+function hl(n,on){const g=S.items[n];if(!g)return;g.traverse(o=>{if(!o.isMesh)return;const m=o.material;
+ if(on){m.userData.e0=m.emissive.clone();m.userData.i0=m.emissiveIntensity;if(m.emissiveMap)m.emissiveIntensity=m.userData.i0*1.6+.4;else{m.emissive.set('#9a6a1c');m.emissiveIntensity=.55}}
+ else if(m.userData.e0){m.emissive.copy(m.userData.e0);m.emissiveIntensity=m.userData.i0}})}
+function select(n,fromList){
+ if(sel)hl(sel,false);sel=n;spShown=null;const it=ITEMS[n-1];hl(n,true);fillItem(n);
+ const ext=[9,10,12].includes(n);
+ if(mode==='follow'||(!ext&&VIEWS[mode].roof)){mode='interior';setRoof(false);ctl.enabled=true;follow=null;document.querySelectorAll('.v-ctrl .grp:first-child button').forEach(b=>b.setAttribute('aria-pressed',b.id==='v-interior'))}
+ const t=P(...it.p);t.y=Math.max(t.y-.7,.2);
+ const dir=cam.position.clone().sub(ctl.target);dir.y=0;if(dir.lengthSq()<.01)dir.set(-1,0,1);dir.normalize();
+ const el=ext?.45:.95,dist=(ext?6.5:8.5)*aspectScale()*(MOBILE?1.15:1);
+ const pos=t.clone().add(dir.multiplyScalar(Math.cos(el)*dist)).add(new THREE.Vector3(0,Math.sin(el)*dist,0));
+ if(MOBILE)t.y-=1.2;
+ fly(pos,t,1.2);
+}
+function fillItem(n){const it=ITEMS[n-1],t=Y.it(it),o=it[Y.lang==='ko'?'en':'ko'];
+ panel.innerHTML=`<button class="x" aria-label="${esc(Y.U('close'))}">×</button><h3><span class="no">${it.n}</span>${esc(t[0])}</h3><div class="en2">${esc(o[0])} · ${esc(t[1])}</div><p>${esc(t[3])}</p><span class="chip">${esc(t[2])}</span><div class="row"><button data-d="-1">${esc(Y.U('prev'))}</button><button data-d="1">${esc(Y.U('next'))}</button></div>`;
+ panel.classList.add('on');panel.querySelector('.x').onclick=closePanel;
+ panel.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>select((n-1+ +b.dataset.d+12)%12+1));}
+function closePanel(){spShown=null;panel.classList.remove('on');if(sel)hl(sel,false);sel=0}
+function showSpace(sp){if(sel)hl(sel,false);sel=0;spShown=sp;const t=Y.it(sp);panel.innerHTML=`<button class="x" aria-label="${esc(Y.U('close'))}">×</button><h3>${esc(t[0])}${sp.m?` · ${sp.m}`:''}</h3><p style="margin-top:10px">${esc(t[1])}</p>`;panel.classList.add('on');panel.querySelector('.x').onclick=closePanel}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;host.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});select(+g.dataset.go,true)});
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.pin');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+
+/* picking */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null;
+cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];if(mode==='follow')setView('overview')});
+cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
+ const hit=ray.intersectObjects(S.pick,true).find(h=>seen(h.object));
+ const top=ray.intersectObjects([S.root],true).find(h=>seen(h.object)&&h.object.material.name!=='glass');
+ if(hit&&top&&top.distance+.05>=hit.distance){let o=hit.object;while(o&&!o.userData.item)o=o.parent;if(o)select(o.userData.item)}});
+function seen(o){while(o){if(!o.visible)return false;o=o.parent}return true}
+
+/* people */
+const PAL={top:['#7a3b3b','#22262e','#d8cbb0','#b5852b','#39506b','#eee8da','#6f7e6a','#c9a86a','#8a939c','#4d5f73','#dfc48a','#59636f','#f0ebdd','#a5824a','#2f5d62','#9c4f63'],bot:['#2a2e36','#3b3f48','#4a5568','#30343c','#a89878','#23272f','#5b4a3a','#3c3a36','#75624a'],skin:['#e9c3a1','#d9a982','#b98563','#8a5a3c','#f1d3b6'],hair:['#1d1a18','#3a2616','#6a4a22','#b9b5ae','#2b2b2b','#8e8a84']};
+const MC=new Map();const mat=c=>{if(!MC.has(c))MC.set(c,new THREE.MeshStandardMaterial({color:c,roughness:.8}));return MC.get(c)};
+const Gs={leg:new THREE.CapsuleGeometry(.075,.72,3,8),arm:new THREE.CapsuleGeometry(.055,.5,3,8),body:new THREE.CapsuleGeometry(.17,.36,3,10),head:new THREE.SphereGeometry(.11,14,10),hair:new THREE.SphereGeometry(.118,14,8,0,Math.PI*2,0,Math.PI*.55),bag:new THREE.BoxGeometry(.26,.32,.14),pod:new THREE.SphereGeometry(.03,8,6)};
+const R=(a)=>a[Math.floor(Math.random()*a.length)];
+function person(o={}){
+ const g=new THREE.Group(),s=(o.h||1.55+Math.random()*.3)/1.7,top=mat(o.top||R(PAL.top)),bot=mat(o.bot||R(PAL.bot)),skin=mat(o.skin||R(PAL.skin)),hair=mat(o.hair||R(PAL.hair));
+ const mk=(geo,m,x,y,z)=>{const e=new THREE.Mesh(geo,m);e.position.set(x,y,z);e.castShadow=true;e.userData.walker=true;return e};
+ const legs=[-1,1].map(sd=>{const p=new THREE.Group();p.position.set(.09*sd,.9,0);p.add(mk(Gs.leg,bot,0,-.43,0));g.add(p);return p});
+ g.add(mk(Gs.body,top,0,1.2,0));
+ const arms=[-1,1].map(sd=>{const p=new THREE.Group();p.position.set(.23*sd,1.42,0);const hand=mk(Gs.head,skin,0,-.6,0);hand.scale.setScalar(.4);p.add(mk(Gs.arm,top,0,-.28,0),hand);g.add(p);return p});
+ g.add(mk(Gs.head,skin,0,1.63,0));const hh=mk(Gs.hair,hair,0,1.64,-.008);g.add(hh);
+ if(o.long||Math.random()<.3){const lh=mk(new THREE.BoxGeometry(.2,.26,.06),hair,0,1.5,-.09);g.add(lh)}
+ if(o.bag||Math.random()<.25)g.add(mk(Gs.bag,mat(R(['#5a3e2b','#2c3442','#8b7355','#b8862e'])),0,1.15,-.2));
+ if(o.ear){g.add(mk(Gs.pod,mat('#f4f1ea'),.11,1.63,0));g.add(mk(Gs.pod,mat('#f4f1ea'),-.11,1.63,0))}
+ g.scale.setScalar(s);g.userData={legs,arms,ph:Math.random()*6.28};
+ return g;
+}
+function pose(g,kind,t){
+ const {legs,arms}=g.userData;
+ if(kind==='walk'){const a=Math.sin(t)*.5;legs[0].rotation.x=a;legs[1].rotation.x=-a;arms[0].rotation.x=-a*.8;arms[1].rotation.x=a*.8;g.children[2].position.y=1.2+Math.abs(Math.cos(t))*.02}
+ else if(kind==='sit'){legs[0].rotation.x=legs[1].rotation.x=-1.45;arms[0].rotation.x=arms[1].rotation.x=-.5}
+ else if(kind==='reach'){legs[0].rotation.x=legs[1].rotation.x=0;arms[1].rotation.x=-1.2+Math.sin(t*.7)*.15;arms[0].rotation.x=0}
+ else{legs[0].rotation.x=legs[1].rotation.x=0;arms[0].rotation.x=Math.sin(t*.5)*.05;arms[1].rotation.x=-Math.sin(t*.5)*.05}
+}
+const people=new THREE.Group();scene.add(people);
+S.walkers=[];S.idle=[];
+function pathOf(pts){let L=0;const seg=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]);seg.push({a,b,l,L});L+=l}return {pts,seg,L}}
+function walker(pts,o={}){const g=person(o);if(o.far)g.traverse(e=>{e.castShadow=false});people.add(g);const w={g,path:pathOf(pts),d:(o.d??Math.random())*1,sp:o.sp||1.05+Math.random()*.35,wait:0,si:-1,tour:o.tour,dir:new THREE.Vector3(0,0,1)};w.d*=w.path.L;S.walkers.push(w);return w}
+function idle(x,y,face,kind='stand',o={}){const g=person(o);g.position.copy(P(x,y,gz(x,y)+(kind==='sit'?-.45:0)));g.rotation.y=Math.atan2(face[0],-face[1]);people.add(g);S.idle.push({g,kind});return g}
+const A=[[-38,-6.2],[6.6,-6.2],[6.6,-5.1],[6.6,-3],[6.5,-.6],[6.5,1.2],[8.3,2.45,4,[1,0]],[6.3,3.8],[6.3,8.0],[6.85,8.05,5,[1,0]],[5.4,8.8],[4.3,7.2],[4.0,6.1],[3.0,6.1],[2.2,6.6],[2.2,7.0,3,[-1,0]],[2.2,10.0,3,[-1,0]],[2.2,11.3],[2.2,3.0,3,[-1,0]],[2.25,.6],[2.45,-.6],[2.45,-6.1],[3,-6.4],[48,-6.4]];
+const B=[[48,-6.0],[7.0,-6.0],[6.9,-5.1],[6.9,-3],[6.65,-.6],[6.6,1.0],[4.6,1.35,5,[-1,0]],[6.0,2.0],[6.2,4.0],[6.3,8.3],[6.85,8.3,4,[1,0]],[5.6,6.0],[6.0,1.0],[6.3,-.6],[6.3,-3],[6.3,-5.1],[6.3,-5.9],[-40,-5.9]];
+const C=[[-40,-5.8],[4.7,-5.8],[4.7,-4.65,6,[0,1]],[8.6,-4.65,4,[0,1]],[48,-5.8]];
+function expand(path){return path.map(p=>[p[0],p[1]])}
+S.waits=new Map();
+function addLoop(path,n,o){for(let i=0;i<n;i++){const w=walker(expand(path),{...o,d:i/n+Math.random()*.05});w.stops=path}}
+addLoop(A,5,{});addLoop(B,3,{ear:true,tour:true,bag:true});addLoop(C,2,{});
+for(let i=0;i<9;i++){const y=-6.35+(i%3)*.12,dir=i%2;walker(dir?[[50,y],[-45,y]]:[[-45,y],[50,y]],{d:Math.random()})}
+for(let i=0;i<6;i++){const y=-10.35+(i%2)*.2;walker(i%2?[[50,y],[-45,y]]:[[-45,y],[50,y]],{d:Math.random()})}
+for(let i=0;i<5;i++){const y=-21+(i%2)*.5;walker(i%2?[[45,y],[-40,y]]:[[-40,y],[45,y]],{d:Math.random(),far:true})}
+idle(6.98,4.97,[1,0],'sit',{top:'#7a3b3b',hair:'#b9b5ae'});idle(8.45,4.97,[-1,0],'sit',{top:'#22262e',long:true});idle(8.55,8.1,[-1,0],'stand',{top:'#22262e',bot:'#3b3f48'});
+idle(8.42,1.15,[1,0],'reach',{});idle(5.62,10.05,[-.5,-.86],'sit',{top:'#6f7e6a',hair:'#8e8a84'});idle(0.85,3.4,[-1,0],'stand',{});idle(2.4,9.2,[-1,.2],'stand',{long:true});idle(3.95,10.4,[0,1],'stand',{top:'#eee8da'});idle(9.0,-4.7,[0,1],'reach',{});
+
+/* cars */
+const cars=new THREE.Group();scene.add(cars);S.cars=[];
+const CG={body:new THREE.BoxGeometry(3.7,.62,1.6),cab:new THREE.BoxGeometry(2.0,.5,1.42),wh:new THREE.CylinderGeometry(.3,.3,.2,14),lamp:new THREE.BoxGeometry(.06,.12,.28)};
+const glassM=new THREE.MeshStandardMaterial({color:'#1b2430',roughness:.15,metalness:.4});const tyre=new THREE.MeshStandardMaterial({color:'#151515',roughness:.9});
+const headM=new THREE.MeshStandardMaterial({color:'#fff6df',emissive:'#fff1c8',emissiveIntensity:.2});const tailM=new THREE.MeshStandardMaterial({color:'#7a1010',emissive:'#ff2a1a',emissiveIntensity:.3});S.heads.push(headM);S.tails.push(tailM);
+function car(color,taxi){
+ const g=new THREE.Group(),bm=new THREE.MeshStandardMaterial({color,roughness:.35,metalness:.5});
+ const b=new THREE.Mesh(CG.body,bm);b.position.y=.55;const c=new THREE.Mesh(CG.cab,glassM);c.position.set(-.25,1.1,0);const roof=new THREE.Mesh(new THREE.BoxGeometry(1.9,.06,1.38),bm);roof.position.set(-.25,1.37,0);
+ g.add(b,c,roof);for(const [x,z] of [[1.2,.72],[1.2,-.72],[-1.2,.72],[-1.2,-.72]]){const w=new THREE.Mesh(CG.wh,tyre);w.rotation.x=Math.PI/2;w.position.set(x,.3,z);g.add(w)}
+ for(const z of [.55,-.55]){const h=new THREE.Mesh(CG.lamp,headM);h.position.set(1.86,.68,z);const t=new THREE.Mesh(CG.lamp,tailM);t.position.set(-1.86,.7,z);g.add(h,t)}
+ if(taxi){const s=new THREE.Mesh(new THREE.BoxGeometry(.5,.18,.16),new THREE.MeshStandardMaterial({color:'#ffffff',emissive:'#ffe9a8',emissiveIntensity:.4}));s.position.set(-.25,1.49,0);g.add(s)}
+ g.traverse(o=>{if(o.isMesh){o.castShadow=true}});return g;
+}
+function scooter(){const g=new THREE.Group();const m=new THREE.MeshStandardMaterial({color:'#c23b2b',roughness:.5});const b=new THREE.Mesh(new THREE.BoxGeometry(1.5,.35,.4),m);b.position.y=.55;g.add(b);const box=new THREE.Mesh(new THREE.BoxGeometry(.45,.45,.45),mat('#f2efe8'));box.position.set(-.55,1.0,0);g.add(box);
+ for(const x of [.6,-.55]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.12,12),tyre);w.rotation.x=Math.PI/2;w.position.set(x,.24,0);g.add(w)}
+ const r=person({top:'#2d3a4d'});pose(r,'sit',0);r.rotation.y=Math.PI/2;r.position.set(-.05,.25,0);r.scale.multiplyScalar(.95);g.add(r);g.traverse(o=>{if(o.isMesh)o.castShadow=true});return g}
+const CC=['#f2f2f0','#b9bcc0','#1e2126','#2e4466','#f2f2f0','#8b1e1e'];
+const LANES=[{y:-9.05,dir:1},{y:-7.45,dir:-1}];
+for(let i=0;i<9;i++){const ln=LANES[i%2],sc=i===4||i===7,g=sc?scooter():car(i===2?'#f0802a':CC[i%CC.length],i===2);cars.add(g);S.cars.push({g,ln,x:-45+((i*23+(i%2)*11)%95),v:(sc?8.5:6.5+Math.random()*2.5)*ln.dir})}
+
+/* load hub */
+const loader=new GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
+function prog(e){if(e.total){$('#vbar').style.width=(e.loaded/e.total*100).toFixed(0)+'%';const m=$('#vmsg');m.dataset.s='load';m.textContent=`${Y.U('load')} ${(e.loaded/1048576).toFixed(1)} / ${(e.total/1048576).toFixed(1)} MB`}}
+function load(url){return new Promise((ok,no)=>loader.load(url,ok,prog,no))}
+(async()=>{let gl;
+try{await MeshoptDecoder.ready;gl=await load('models/hub_m.glb')}catch(e){console.warn('meshopt failed, falling back',e);try{gl=await load('models/hub_q.glb')}catch(e2){{const m=$('#vmsg');m.dataset.s='fail';m.textContent=Y.U('fail')}return}}
+const root=gl.scene;scene.add(root);S.root=root;
+for(let n=1;n<=12;n++){const g=root.getObjectByName('i'+n);if(!g)continue;S.items[n]=g;g.userData.item=n;S.pick.push(g);g.traverse(o=>{if(o.isMesh)o.material=o.material.clone()})}
+S.roof=root.getObjectByName('roof');
+root.traverse(o=>{
+ if(!o.isMesh)return;const m=o.material,n=m.name||'';
+ const top=(x=>{while(x.parent&&x.parent!==root)x=x.parent;return x.name})(o);
+ o.castShadow=!['ground','ridge.002'].includes(top)&&n!=='glass';o.receiveShadow=top!=='ridge.002';
+ if(n==='glass'){m.transparent=true;m.opacity=.2;m.depthWrite=false;m.roughness=.05;m.metalness=0;m.color.set('#d4e6e8')}
+ if(n==='leaf')m.side=THREE.DoubleSide;
+ if(n.startsWith('haze')){const b=new THREE.MeshBasicMaterial({color:'#93a6b2',fog:false});b.userData.far=n==='haze1';o.material=b;S.haze.push(b);o.renderOrder=-1}
+ if((n.startsWith('s_')||n.startsWith('t_'))&&m.map){m.emissiveMap=m.map;m.emissive.set('#ffffff');S.screens.add(m)}
+ if(n==='lite'||n==='led'){S.lites.add(m)}
+ if(n==='winlit'){S.win.add(m);m.emissive.set('#ffb067')}
+ if(n==='water'){m.color.set('#2f5458');m.roughness=.06;m.metalness=.15}
+});
+$('#vload').remove();
+setDusk(false);setView('overview',true);relabel();Y.on(relabel);
+
+/* loop */
+const clock=new THREE.Clock();let live=true;
+new IntersectionObserver(es=>{live=es[0].isIntersecting},{threshold:0}).observe(host);
+const fwd=new THREE.Vector3(),want=new THREE.Vector3(),wantT=new THREE.Vector3();
+function stepWalker(w,dt){
+ const L=w.path.L,sg=w.path.seg;
+ if(w.wait>0){w.wait-=dt;pose(w.g,'stand',w.g.userData.ph+=dt);return}
+ w.d+=w.sp*dt;if(w.d>=L){w.d-=L;w.served=-1}
+ let si=sg.findIndex(s=>w.d<=s.L+s.l);if(si<0)si=sg.length-1;
+ if(w.stops&&w.si>=0&&si!==w.si){const k=w.si+1,st=w.stops[k];
+  if(st&&st[2]&&w.served!==k){w.served=k;w.wait=st[2];w.d=sg[w.si].L+sg[w.si].l+1e-4;w.g.position.copy(P(st[0],st[1],gz(st[0],st[1])));if(st[3])w.g.rotation.y=Math.atan2(st[3][0],-st[3][1]);w.si=si;return}}
+ w.si=si;const seg=sg[si];
+ const f=Math.min(1,Math.max(0,(w.d-seg.L)/seg.l)),x=seg.a[0]+(seg.b[0]-seg.a[0])*f,y=seg.a[1]+(seg.b[1]-seg.a[1])*f;
+ w.g.position.copy(P(x,y,gz(x,y)));
+ const dx=seg.b[0]-seg.a[0],dy=seg.b[1]-seg.a[1];w.g.rotation.y=Math.atan2(dx,-dy);w.dir.set(dx,0,-dy).normalize();
+ w.g.userData.ph+=dt*w.sp*5.2;pose(w.g,'walk',w.g.userData.ph);
+}
+function frame(){
+ requestAnimationFrame(frame);
+ const dt=Math.min(clock.getDelta(),.05);if(!live||document.hidden)return;
+ for(const w of S.walkers)stepWalker(w,dt);
+ for(const i of S.idle){i.g.userData.ph+=dt;pose(i.g,i.kind,i.g.userData.ph)}
+ for(const c of S.cars){c.x+=c.v*dt;if(c.x>55)c.x=-50;if(c.x<-50)c.x=55;c.g.position.copy(P(c.x,c.ln.y,G-.08));c.g.rotation.y=c.ln.dir>0?0:Math.PI}
+ if(tween){const k=Math.min(1,(performance.now()-tween.s)/tween.d),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;cam.position.lerpVectors(tween.p0,tween.p1,e);ctl.target.lerpVectors(tween.t0,tween.t1,e);if(k>=1)tween=null}
+ if(follow){const p=follow.g.position;want.copy(p).addScaledVector(follow.dir,-3.4).add(new THREE.Vector3(0,1.9,0));wantT.copy(p).addScaledVector(follow.dir,2.2).add(new THREE.Vector3(0,1.25,0));cam.position.lerp(want,1-Math.pow(.02,dt));ctl.target.lerp(wantT,1-Math.pow(.02,dt));cam.lookAt(ctl.target)}
+ else ctl.update();
+ place();renderer.render(scene,cam);
+}
+frame();
+})();
+}
+
+/* ---------- 3D: coin ---------- */
+{
+ const cvs=$('#cc'),box=$('#coinv');let r2;
+ try{r2=new THREE.WebGLRenderer({canvas:cvs,antialias:true,alpha:true})}catch(e){}
+ if(r2){
+  r2.setPixelRatio(Math.min(devicePixelRatio,2));r2.toneMapping=THREE.ACESFilmicToneMapping;r2.toneMappingExposure=1.1;
+  const sc=new THREE.Scene(),pm=new THREE.PMREMGenerator(r2);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+  const cm=new THREE.PerspectiveCamera(32,1,1,800);cm.position.set(0,52,100);
+  const c2=new OrbitControls(cm,cvs);c2.enableZoom=false;c2.enablePan=false;c2.autoRotate=!RM;c2.autoRotateSpeed=1.4;c2.enableDamping=true;c2.target.set(0,2.5,0);c2.minPolarAngle=.25;c2.maxPolarAngle=Math.PI-.25;
+  cvs.style.touchAction='pan-y';
+  const dl=new THREE.DirectionalLight('#fff4e0',2.2);dl.position.set(40,80,60);sc.add(dl,new THREE.HemisphereLight('#c9d6f0','#2a2418',.6));
+  const fit2=()=>{const w=box.clientWidth,h=box.clientHeight;r2.setSize(w,h,false);cm.aspect=w/h;const k=w<520?1.5:w/h<1.1?1.3:1;cm.position.setLength(150*k);cm.updateProjectionMatrix()};
+  const ro2=new ResizeObserver(fit2);ro2.observe(box);fit2();
+  const L=new GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);
+  let parts=null,ex=+$('#ex').value,live2=true;
+  new IntersectionObserver(es=>{live2=es[0].isIntersecting},{threshold:0}).observe(box);
+  const ld=u=>new Promise((ok,no)=>L.load(u,ok,undefined,no));
+  (async()=>{let g;try{await MeshoptDecoder.ready;g=await ld('models/coin.glb')}catch(e){g=await ld('models/coin_q.glb')}
+   sc.add(g.scene);parts=['front','inlay','back'].map(n=>{const o=g.scene.getObjectByName(n);o.userData.y0=o.position.y;return o})})();
+  $('#ex').oninput=e=>{ex=+e.target.value};
+  let flipped=false;const flipT=()=>{$('#flip').textContent=Y.U(flipped?'front':'back')};flipT();Y.on(flipT);$('#flip').onclick=()=>{flipped=!flipped;flipT();cm.position.y*=-1;c2.update()};
+  const v=new THREE.Vector3();
+  const LB=[0,1,2].map(i=>$('#lab'+i));
+  (function loop(){requestAnimationFrame(loop);if(!live2||!parts)return;
+   parts[0].position.y=parts[0].userData.y0+ex*22;parts[2].position.y=parts[2].userData.y0-ex*22;c2.update();r2.render(sc,cm);
+   const h=box.clientHeight;parts.forEach((p,i)=>{v.set(0,p.position.y+(i==0?2.6:i==1?1.4:0.8),0).project(cm);const el=LB[i];el.style.top=((1-v.y)/2*h-18)+'px';el.style.opacity=ex>.25?1:0})})();
+ }
+}
+}
+</script>
+</body>
+</html>
